@@ -127,23 +127,23 @@ python Attack_detection.py
 
 ## 7. Case Study: Breaking SynthID-Image
 
-We demonstrate that MarkNull generalizes to the commercial SynthID-Image watermarking system embedded in Google Gemini.
+We evaluate whether MarkNull generalizes to SynthID-Image, the watermarking system deployed in Google Gemini.
 
-1. Open [Gemini](https://gemini.google.com) and generate an image using a text prompt. Save the image to `../Watermarked/synthid_512/`.
-2. Run MarkNull or MarkNull-A on the downloaded image (see Attack section above).
-3. Verify watermark removal using Google's official SynthID detection tool:
-   - Open [Gemini](https://gemini.google.com) on your Android device or via the web.
+> **Responsible disclosure.** Before publication, we submitted the SynthID-Image watermark-removal vulnerability described in this section to Google through the Google Vulnerability Reward Program (VRP). The report is tracked by Google as **Priority P3** and **Severity S3**.
+
+1. Open [Gemini](https://gemini.google.com) and generate an image from a text prompt. Download the generated image and save it to `../Watermarked/synthid_512/`.
+2. Apply MarkNull or MarkNull-A to the downloaded image, following the procedure described in the Attack section.
+3. Evaluate whether the watermark remains detectable using Google's official SynthID detection tool:
+   - Open [Gemini](https://gemini.google.com) on an Android device or via the web.
    - Upload the attacked image using the image upload button.
-   - Follow the official detection guide: https://support.google.com/gemini/answer/16722517
+   - Follow Google's official [SynthID detection guide](https://support.google.com/gemini/answer/16722517).
 
 <p align="center">
-  <img src="IMGS/synthid_ori.png" alt="SynthID Detection Example (Watermarked)" width="45%"/>
-  <img src="IMGS/synthid_marknull.png" alt="SynthID Detection Example (MarkNull Attacked)" width="45%"/>
+  <img src="IMGS/synthid_ori.png" alt="SynthID detection result for the original watermarked image" width="45%"/>
+  <img src="IMGS/synthid_marknull.png" alt="SynthID detection result after the MarkNull attack" width="45%"/>
   <br>
-  <em>Left: SynthID detection on the original watermarked image.    Right: SynthID detection after MarkNull attack.</em>
+  <em>Left: SynthID detection result for the original watermarked image. Right: Detection result after applying MarkNull.</em>
 </p>
-
----
 
 ## 8. Case Study: Breaking AI-Generated Video Watermarking
 
